@@ -158,6 +158,9 @@ name = "rgb-baid64"
 version = "0.4.2"
 dependencies = [
  "amplify",
+ "amplify_derive",
+ "amplify_num",
+ "amplify_syn",
  "base64",
  "mnemonic",
  "sha2",

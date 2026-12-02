@@ -20,3 +20,7 @@ amplify = "=4.8.1"
 base64 = "0.22.1"
 sha2 = "0.11.0"
 mnemonic = "1.1.1"
+# not used directly: pin amplify dependencies to avoid unreviewed updates
+amplify_derive = "=4.0.1"
+amplify_num = "=0.5.4"
+amplify_syn = "=2.0.1"

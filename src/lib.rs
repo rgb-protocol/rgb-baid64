@@ -72,7 +72,7 @@ pub trait DisplayBaid64<const LEN: usize = 32> {
     }
 }
 
-#[derive(Debug, Display, Error, From)]
+#[derive(Debug, Display, Error)]
 #[display(doc_comments)]
 pub enum Baid64ParseError {
     /// invalid human-readable prefix in {0} ({1} is expected).
@@ -88,13 +88,11 @@ pub enum Baid64ParseError {
     /// invalid length of mnemonic in {0}.
     InvalidMnemonicLen(String),
 
-    #[from]
     #[display(inner)]
-    InvalidMnemonic(mnemonic::Error),
+    InvalidMnemonic(String),
 
-    #[from]
     #[display(inner)]
-    Base64(base64::DecodeError),
+    Base64(String),
 
     /// invalid Baid64 payload - {0}
     InvalidPayload(String),
@@ -123,7 +121,8 @@ where
 
         if let Some((rest, sfx)) = s.split_once('#') {
             let mut mnemo = Vec::<u8>::with_capacity(4);
-            mnemonic::decode(sfx, &mut mnemo)?;
+            mnemonic::decode(sfx, &mut mnemo)
+                .map_err(|e| Baid64ParseError::InvalidMnemonic(e.to_string()))?;
             if mnemo.len() != 4 {
                 return Err(Baid64ParseError::InvalidMnemonicLen(orig.to_string()));
             }
@@ -135,7 +134,7 @@ where
 
         let alphabet = Alphabet::new(BAID64_ALPHABET).expect("invalid Baid64 alphabet");
         let engine = GeneralPurpose::new(&alphabet, NO_PAD);
-        let data = engine.decode(s)?;
+        let data = engine.decode(s).map_err(|e| Baid64ParseError::Base64(e.to_string()))?;
 
         if data.len() != LEN && data.len() != LEN + 4 {
             return Err(Baid64ParseError::InvalidLen(orig.to_owned()));

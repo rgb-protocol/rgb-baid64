@@ -109,8 +109,8 @@ where
         let orig = s;
 
         use base64::alphabet::Alphabet;
-        use base64::engine::GeneralPurpose;
         use base64::engine::general_purpose::NO_PAD;
+        use base64::engine::GeneralPurpose;
 
         let mut checksum = None;
 
@@ -131,11 +131,7 @@ where
             s = rest;
         }
 
-        let s = if s.contains('-') {
-            s.replace('-', "")
-        } else {
-            s.to_owned()
-        };
+        let s = if s.contains('-') { s.replace('-', "") } else { s.to_owned() };
 
         let alphabet = Alphabet::new(BAID64_ALPHABET).expect("invalid Baid64 alphabet");
         let engine = GeneralPurpose::new(&alphabet, NO_PAD);
@@ -240,8 +236,8 @@ impl<const LEN: usize> Baid64Display<LEN> {
 impl<const LEN: usize> Display for Baid64Display<LEN> {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         use base64::alphabet::Alphabet;
-        use base64::engine::GeneralPurpose;
         use base64::engine::general_purpose::NO_PAD;
+        use base64::engine::GeneralPurpose;
 
         if (self.prefix && !f.sign_minus()) || (!self.prefix && f.sign_minus()) {
             write!(f, "{}:", self.hri)?;
@@ -338,8 +334,8 @@ mod tests {
         let payload: [u8; 32] = [1; 32];
         let display = Baid64Display::with(
             hri, payload, true, // chunking
-            8, // chunk_first
-            7, // chunk_len
+            8,    // chunk_first
+            7,    // chunk_len
             true, // prefix
             true, // suffix (mnemonic)
             true, // embed_checksum
@@ -495,8 +491,8 @@ mod tests {
         let payload: [u8; 32] = [3; 32];
         let display = Baid64Display::with(
             hri, payload, true, // chunking
-            8, // chunk_first
-            7, // chunk_len
+            8,    // chunk_first
+            7,    // chunk_len
             true, // prefix
             true, // suffix
             true, // embed_checksum

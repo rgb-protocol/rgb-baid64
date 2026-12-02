@@ -15,10 +15,7 @@ license = "Apache-2.0"
 name = "baid64"
 
 [dependencies]
-amplify = "4.8.0"
+amplify = "=4.8.1"
 base64 = "0.22.1"
-sha2 = "0.10.8"
+sha2 = "0.11.0"
 mnemonic = "1.1.1"
-
-[dev-dependencies]
-wasm-bindgen-test = "0.2"
